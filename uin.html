@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PBA 2 Al-Ittihad — S1 Pendidikan Bahasa Arab UIN Raden Fatah</title>
+  <!-- Google Fonts: Amiri (Kaligrafi Arab) & Plus Jakarta Sans (Modern UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="uin.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#beranda" class="brand">
+        <span class="brand-arab">الاتحاد</span>
+        <div class="brand-text">
+          <strong>PBA 2 Al-Ittihad</strong>
+          <small>UIN Raden Fatah Palembang</small>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">&#9776;</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#beranda">Beranda</a>
+        <a href="#jadwal">Jadwal Kuliah</a>
+        <a href="#struktur">Struktur & PJ</a>
+        <a href="#mahasiswa">Mahasiswa (21)</a>
+        <a href="https://chat.whatsapp.com/LRmRscK8mc06NAlAMD1LVM?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="btn-wa-nav">
+          Grup WA
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="beranda" class="hero">
+    <div class="islamic-pattern"></div>
+    <div class="container hero-content">
+      <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <span class="badge-gold">Semester Ganjil 2026/2027 • Fakultas Ilmu Tarbiyah dan Keguruan</span>
+      <h1>Kelas <span class="gold-text">PBA 2 Al-Ittihad</span></h1>
+      <p class="hero-desc">
+        Portal resmi informasi akademik, jadwal perkuliahan, struktur kepengurusan, dan direktori mahasiswa Program Studi <strong>S1 Pendidikan Bahasa Arab</strong>, UIN Raden Fatah Palembang.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#jadwal" class="btn-primary">Lihat Jadwal Kuliah</a>
+        <a href="https://chat.whatsapp.com/LRmRscK8mc06NAlAMD1LVM?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="btn-gold">
+          Gabung Grup WhatsApp Kelas
+        </a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>21</h3>
+          <p>Mahasiswa Aktif</p>
+        </div>
+        <div class="stat-card">
+          <h3>10</h3>
+          <p>Mata Kuliah</p>
+        </div>
+        <div class="stat-card">
+          <h3>20</h3>
+          <p>Total SKS</p>
+        </div>
+        <div class="stat-card">
+          <h3>Sen–Kam</h3>
+          <p>Hari Perkuliahan</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JADWAL KULIAH SECTION -->
+  <section id="jadwal" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="sub-label">الجدول الدراسي</span>
+        <h2>Jadwal Perkuliahan</h2>
+        <p>Filter jadwal berdasarkan hari kuliah. Dosen PA menyesuaikan masing-masing mahasiswa.</p>
+      </div>
+
+      <div class="filter-tabs" id="dayFilters">
+        <button class="tab-btn active" data-day="Semua">Semua Hari (10 MK)</button>
+        <button class="tab-btn" data-day="Senin">Senin</button>
+        <button class="tab-btn" data-day="Selasa">Selasa</button>
+        <button class="tab-btn" data-day="Rabu">Rabu</button>
+        <button class="tab-btn" data-day="Kamis">Kamis</button>
+      </div>
+
+      <div class="schedule-grid" id="scheduleGrid">
+        <!-- Diisi otomatis oleh script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- PAPAN TUGAS KELAS SECTION -->
+  <section id="tugas" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="sub-label">لوحة الواجبات</span>
+        <h2>Papan Tugas & Info Kelas</h2>
+        <p>Daftar tugas kuliah PBA 2 Al-Ittihad. Admin dapat menambah, menandai selesai, atau menghapus tugas.</p>
+      </div>
+
+      <div id="adminTaskFormBox" class="admin-form-card" style="display: none;">
+        <h3>+ Tambah Tugas Baru (Admin)</h3>
+        <div class="admin-form-grid">
+          <select id="taskMatkulInput" class="admin-input">
+            <option value="PANCASILA">PANCASILA</option>
+            <option value="BAHASA INDONESIA">BAHASA INDONESIA</option>
+            <option value="BAHASA ARAB">BAHASA ARAB</option>
+            <option value="BAHASA INGGRIS">BAHASA INGGRIS</option>
+            <option value="IMLA DAN KOMPUTER ARAB">IMLA DAN KOMPUTER ARAB</option>
+            <option value="SHOROF LIL MUBTADI'">SHOROF LIL MUBTADI'</option>
+            <option value="NAHWU LIL MUBTADI'">NAHWU LIL MUBTADI'</option>
+            <option value="QIROAH LIL MUBTADI'">QIROAH LIL MUBTADI'</option>
+            <option value="KALAM LIL MUBTADI'">KALAM LIL MUBTADI'</option>
+            <option value="ISTIMA LIL MUBTADI'">ISTIMA LIL MUBTADI'</option>
+          </select>
+          <input type="text" id="taskJudulInput" class="admin-input" placeholder="Judul / ringkasan tugas..." />
+          <input type="text" id="taskDeadlineInput" class="admin-input" placeholder="Deadline (cth: Rabu, 10 Des 2026)" />
+          <input type="text" id="taskCatatanInput" class="admin-input" placeholder="Catatan / link kumpul (opsional)" />
+        </div>
+        <button type="button" id="btnAddTask" class="btn-save-pj" style="margin-top: 0.75rem;">
+          Simpan Tugas
+        </button>
+      </div>
+
+      <div class="task-list" id="taskList"></div>
+      <p id="emptyTaskMsg" class="empty-msg" style="display: none;">
+        Belum ada tugas yang ditambahkan saat ini.
+      </p>
+    </div>
+  </section>
+
+  <!-- PAPAN SPILL & MENFESS KELAS -->
+  <section id="spill" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="sub-label">لوحة البوح والآراء</span>
+        <h2>Papan Spill & Menfess PBA 2</h2>
+        <p>Kirim saran, curhat kuliah, atau spill receh kelas secara anonim maupun pakai nama.</p>
+      </div>
+
+      <!-- Form Kirim Spill (Semua Mahasiswa Bisa Kirim, Foto Khusus Admin) -->
+      <div class="spill-composer">
+        <div class="spill-composer-grid">
+          <input type="text" id="spillSenderInput" class="admin-input" placeholder="Nama pengirim (kosongkan = Anonim)" />
+          <select id="spillTagInput" class="admin-input">
+            <option value="Spill Receh">Spill Receh</option>
+            <option value="Curhat Kuliah">Curhat Kuliah</option>
+            <option value="Saran Kelas">Saran Kelas</option>
+            <option value="Apresiasi">Apresiasi</option>
+          </select>
+        </div>
+        <textarea id="spillTextInput" class="spill-textarea" rows="3" placeholder="Tulis isi spill, saran, atau pesan buat anak PBA 2 Al-Ittihad..."></textarea>
+
+        <!-- Khusus Admin: Tambah Foto ke Spill -->
+        <div id="adminSpillPhotoBox" class="admin-photo-box" style="display: none;">
+          <label class="admin-photo-label">📷 Tambah Foto ke Spill (Khusus Admin):</label>
+          <div class="spill-composer-grid">
+            <input type="file" id="spillPhotoFile" accept="image/*" class="admin-input" />
+            <input type="text" id="spillPhotoUrl" class="admin-input" placeholder="Atau tempel URL gambar (https://...)" />
+          </div>
+        </div>
+
+        <div class="spill-composer-footer">
+          <span class="spill-hint">Jaga bahasa tetap santun & asik bareng-bareng.</span>
+          <button type="button" id="btnSendSpill" class="btn-save-pj">Kirim ke Papan Spill</button>
+        </div>
+      </div>
+
+      <div class="spill-grid" id="spillGrid"></div>
+      <p id="emptySpillMsg" class="empty-msg" style="display: none;">
+        Belum ada spill masuk. Jadi yang pertama kirim pesan di atas!
+      </p>
+    </div>
+  </section>
+
+  <!-- FITUR / INFO TAMBAHAN DINAMIS (DIBUAT OLEH ADMIN) -->
+  <section id="fitur-tambahan" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="sub-label">إضافات الفصل</span>
+        <h2>Galeri & Info Tambahan Kelas</h2>
+        <p>Kumpulan foto kegiatan, pengumuman khusus, atau fitur request dari anak PBA 2 Al-Ittihad.</p>
+      </div>
+
+      <!-- Panel Admin untuk Bikin Fitur/Kartu Baru + Upload Foto -->
+      <div id="adminCustomBuilder" class="admin-form-card" style="display: none;">
+        <h3>+ Buat Fitur / Kartu Info Baru (Admin)</h3>
+        <div class="admin-form-grid">
+          <input type="text" id="customBadgeInput" class="admin-input" placeholder="Kategori (cth: Galeri, Kas Kelas, Drive)" />
+          <input type="text" id="customTitleInput" class="admin-input" placeholder="Judul Fitur / Info Baru..." />
+          <input type="text" id="customLinkLabelInput" class="admin-input" placeholder="Teks Tombol Link (opsional, cth: Buka Drive)" />
+          <input type="text" id="customLinkUrlInput" class="admin-input" placeholder="URL Link (opsional, https://...)" />
+        </div>
+        <textarea id="customDescInput" class="spill-textarea" rows="2" style="margin-top:0.65rem;" placeholder="Deskripsi, pengumuman, atau detail fitur..."></textarea>
+        <div class="admin-photo-box" style="margin-top:0.65rem;">
+          <label class="admin-photo-label">🖼️ Upload Foto / Poster (Opsional):</label>
+          <div class="spill-composer-grid">
+            <input type="file" id="customPhotoFile" accept="image/*" class="admin-input" />
+            <input type="text" id="customPhotoUrl" class="admin-input" placeholder="Atau tempel link gambar (https://...)" />
+          </div>
+        </div>
+        <button type="button" id="btnAddCustomFeature" class="btn-save-pj" style="margin-top:0.75rem;">
+          Publikasikan ke Web
+        </button>
+      </div>
+
+      <div class="custom-feature-grid" id="customFeatureGrid"></div>
+      <p id="emptyCustomMsg" class="empty-msg" style="display: none;">
+        Belum ada galeri atau fitur tambahan yang dipublikasikan admin.
+      </p>
+    </div>
+  </section>
+
+  <!-- STRUKTUR & PJ MATKUL SECTION -->
+  <section id="struktur" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="sub-label">هيكل الفصل</span>
+        <h2>Struktur Kelas & PJ Mata Kuliah</h2>
+        <p>Pengurus inti dan Penanggung Jawab (PJ) mata kuliah kelas PBA 2 Al-Ittihad.</p>
+      </div>
+
+      <h3 class="group-title">Pengurus Inti Kelas</h3>
+      <div class="org-grid" id="coreOrgGrid">
+        <!-- Diisi otomatis oleh script.js -->
+      </div>
+
+      <h3 class="group-title" style="margin-top: 2.5rem;">Penanggung Jawab (PJ) Mata Kuliah</h3>
+      <div class="pj-grid" id="pjGrid">
+        <!-- Diisi otomatis oleh script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- DIREKTORI MAHASISWA SECTION -->
+  <section id="mahasiswa" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="sub-label">قائمة الطلاب</span>
+        <h2>Direktori Mahasiswa PBA 2</h2>
+        <p>Total 21 Mahasiswa S1 Pendidikan Bahasa Arab (8 Laki-laki, 13 Perempuan).</p>
+      </div>
+
+      <div class="student-controls">
+        <input
+          type="text"
+          id="searchStudent"
+          class="search-input"
+          placeholder="Cari nama mahasiswa atau NIM (contoh: Nanda, 261021...)..."
+        />
+        <div class="gender-filters" id="genderFilters">
+          <button class="gender-btn active" data-gender="Semua">Semua (21)</button>
+          <button class="gender-btn" data-gender="Laki-laki">Laki-laki (8)</button>
+          <button class="gender-btn" data-gender="Perempuan">Perempuan (13)</button>
+        </div>
+      </div>
+
+      <div class="student-grid" id="studentGrid">
+        <!-- Diisi otomatis oleh script.js -->
+      </div>
+      <p id="emptyStudentMsg" class="empty-msg" style="display: none;">
+        Mahasiswa tidak ditemukan. Coba kata kunci nama atau NIM lain.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="brand-arab">الاتحاد</span>
+        <h3>PBA 2 Al-Ittihad</h3>
+        <p>Program Studi S1 Pendidikan Bahasa Arab • Fakultas Ilmu Tarbiyah dan Keguruan<br />Universitas Islam Negeri Raden Fatah Palembang</p>
+      </div>
+      <div class="footer-cta">
+        <a href="https://chat.whatsapp.com/LRmRscK8mc06NAlAMD1LVM?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="btn-gold">
+          Buka Grup WhatsApp Kelas
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Kelas PBA 2 Al-Ittihad — UIN Raden Fatah Palembang. Dibuat dengan semangat kebersamaan.</p>
+    </div>
+  </footer>
+
+  <script src="uin.js"></script>
+</body>
+</html>
